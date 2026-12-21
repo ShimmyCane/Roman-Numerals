@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roman Numerals: six theme options (A to F)</title>
+<style>
+/* Theme board: six light looks, the same sample screen in each. Pick one letter.
+   All light backgrounds (dark mode was removed for legibility on iPads). No web fonts: system stacks only. */
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: #e9e6df; font: 16px/1.4 system-ui, sans-serif; color: #222; }
+h1 { font: 700 26px/1.2 Georgia, serif; margin: 0 0 6px; }
+.intro { margin: 0 0 22px; max-width: 70ch; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.panel { position: relative; border-radius: 14px; overflow: hidden; min-height: 470px; padding: 18px 18px 22px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+.label { position: absolute; top: 10px; right: 12px; font: 700 13px system-ui; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.85); color: #222; z-index: 3; }
+.name { margin: 0 0 2px; font-size: 22px; }
+.mood { margin: 0 0 10px; font-size: 14px; opacity: .8; }
+.swatches { display: flex; gap: 6px; margin: 0 0 10px; }
+.swatches i { width: 22px; height: 22px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,.2); }
+.demo-title { margin: 6px 0 8px; font-size: 26px; font-weight: 700; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.tabs span { padding: 7px 10px; font-size: 14px; }
+.tiles { display: flex; flex-wrap: wrap; gap: 10px 8px; margin: 6px 0 12px; }
+.cell { display: flex; flex-direction: column; align-items: center; width: 66px; font-size: 13px; }
+.cell small { margin-top: 4px; font-weight: 700; }
+.caption { font-size: 15px; margin: 4px 0 12px; }
+.choices { display: grid; gap: 8px; }
+.choices span { display: block; text-align: center; padding: 10px; font-size: 16px; }
+
+/* ---------- A  Pebble Beach ---------- */
+.a { background: #f3ecdf; }
+.a .tabs span { border-radius: 999px; background: #fff; border: 2px solid #5c6f73; color: #2c3e42; }
+.a .tabs span.on { background: #9fd3c7; }
+.a .tile { width: 66px; height: 66px; display: grid; place-items: center; font: 700 30px Georgia, serif; color: #2c3e42;
+  border: 2px solid #5c6f73; border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%; box-shadow: 0 4px 0 #b9ab92; }
+.a .demo-title, .a .name { font-family: Georgia, serif; color: #2c3e42; }
+.a .choices span { border-radius: 999px; background: #9fd3c7; color: #1e3033; box-shadow: 0 4px 0 #6fa89a; font-weight: 600; }
+.a .wave { height: 26px; border-radius: 0 0 12px 12px; background: repeating-radial-gradient(circle at 50% 120%, #7fb7c4 0 6px, #a9d2dc 6px 12px); margin-top: 14px; }
+
+/* ---------- B  Roman Road ---------- */
+.b { background: #f7eedd; }
+.b .mosaic { height: 16px; margin: -18px -18px 14px; background:
+  repeating-linear-gradient(90deg, #a6401f 0 8px, #f7eedd 8px 10px, #2d2a26 10px 18px, #f7eedd 18px 20px); }
+.b .tabs span { border-radius: 2px; background: #fbf5e8; border: 2px solid #2d2a26; color: #2d2a26; font-family: Georgia, serif; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: 12px; }
+.b .tabs span.on { background: #a6401f; color: #fff; }
+.b .tile { width: 66px; height: 66px; display: grid; place-items: center; font: 700 30px Georgia, serif; color: #2d2a26; background: #e9d9b8;
+  border: 3px solid #a6401f; outline: 2px solid #2d2a26; outline-offset: 3px; }
+.b .demo-title { font-family: Georgia, serif; text-transform: uppercase; letter-spacing: .03em; color: #7a2c12; }
+.b .choices span { border-radius: 0; background: #a6401f; color: #fff; font-family: Georgia, serif; font-weight: 700; }
+
+/* ---------- C  Counting Board ---------- */
+.c { background: linear-gradient(#e6c896, #d9b07a); }
+.c .name, .c .demo-title { color: #4a2e14; font-family: Georgia, serif; }
+.c .tabs span { border-radius: 6px; background: #8a5a2b; color: #fff8ea; font-weight: 700; }
+.c .tabs span.on { background: #f4d27a; color: #4a2e14; }
+.c .board { padding: 12px; border-radius: 10px; background:
+  linear-gradient(90deg, rgba(74,46,20,.22) 1px, transparent 1px) 0 0 / 26px 26px,
+  linear-gradient(rgba(74,46,20,.22) 1px, transparent 1px) 0 0 / 26px 26px, #f1dcb0; border: 3px solid #8a5a2b; }
+.c .tile { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; font: 700 28px Georgia, serif; color: #4a2e14;
+  background: radial-gradient(circle at 35% 30%, #fff3c4, #d9a441 62%, #a8741f); box-shadow: 0 3px 0 #6e4a17; }
+.c .choices span { border-radius: 10px; background: #4a2e14; color: #f4d27a; font-weight: 700; }
+
+/* ---------- D  Comic Strip ---------- */
+.d { background: radial-gradient(#f2d1c9 1.4px, transparent 1.6px) 0 0 / 12px 12px, #fffdf6; }
+.d .tabs span { border: 3px solid #111; background: #fff; color: #111; font: 800 14px Impact, "Arial Narrow", sans-serif; text-transform: uppercase; box-shadow: 3px 3px 0 #111; }
+.d .tabs span.on { background: #ffd400; }
+.d .demo-title { font: 800 30px Impact, "Arial Narrow", sans-serif; text-transform: uppercase; color: #111; }
+.d .tile { width: 66px; height: 66px; display: grid; place-items: center; font: 800 32px Impact, sans-serif; color: #111;
+  background: #3a86ff; border: 3px solid #111; box-shadow: 4px 4px 0 #111; }
+.d .cell:nth-child(3n+2) .tile { background: #ff3b30; color: #fff; }
+.d .cell:nth-child(3n) .tile { background: #ffd400; }
+.d .choices span { border: 3px solid #111; background: #ff3b30; color: #fff; font: 800 17px Impact, sans-serif; text-transform: uppercase; box-shadow: 4px 4px 0 #111; }
+.d .caption { font-weight: 700; }
+.d .bubble { display: inline-block; border: 3px solid #111; border-radius: 16px; padding: 6px 12px; background: #fff; font-weight: 700; }
+
+/* ---------- E  Space Station ---------- */
+.e { background: radial-gradient(#ffffff 1px, transparent 1.5px) 0 0 / 22px 22px, linear-gradient(#e6f0ff, #f6eefc); }
+.e .name, .e .demo-title { color: #2b2a6e; font-family: "Trebuchet MS", Verdana, sans-serif; }
+.e .tabs span { border-radius: 22px; background: #ffffff; border: 2px solid #6b65d6; color: #2b2a6e; font-weight: 700; font-size: 13px; }
+.e .tabs span.on { background: #6b65d6; color: #fff; }
+.e .tile { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; font: 700 28px "Trebuchet MS", sans-serif; color: #2b2a6e;
+  background: radial-gradient(circle at 30% 28%, #ffffff, #bfe3ff 45%, #9b8cf0 100%); box-shadow: 0 0 0 3px #ffffff, 0 0 0 5px #6b65d6; }
+.e .choices span { border-radius: 16px; background: #2b2a6e; color: #fff; font-family: "Trebuchet MS", sans-serif; font-weight: 700; }
+
+/* ---------- F  Stamp Album ---------- */
+.f { background: #fbf7ec; }
+.f .name, .f .demo-title { color: #1d3a5c; font-family: Georgia, serif; }
+.f .tabs span { border-radius: 0; background: #fff; border: 1px dashed #1d3a5c; color: #1d3a5c; font-family: Georgia, serif; font-size: 13px; }
+.f .tabs span.on { background: #1d3a5c; color: #fff; }
+.f .tile { width: 62px; height: 70px; display: grid; place-items: center; font: 700 30px Georgia, serif; color: #1d3a5c; background: #f7e7b8;
+  border: 5px dotted #fbf7ec; box-shadow: 0 0 0 1px #c79c3c; }
+.f .cell:nth-child(3n+2) .tile { background: #d7e8f5; }
+.f .cell:nth-child(3n) .tile { background: #f6d1c6; }
+.f .cell small { font-family: Georgia, serif; color: #6b4b1e; }
+.f .choices span { border: 1px solid #1d3a5c; background: #c8452e; color: #fff; font-family: Georgia, serif; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>Six theme options (A to F)</h1>
+<p class="intro">The same sample screen in each: a tab row, the seven letters, a caption and three starting choices. All six are light, with large targets and no web fonts. Pick one letter and the look becomes a file in <code>looks/</code>.</p>
+
+<div class="grid">
+
+  <section class="panel a" aria-label="Theme A, Pebble Beach">
+    <span class="label">A</span>
+    <h2 class="name">Pebble Beach</h2>
+    <p class="mood">Calm sand and sea. Pebble tiles, pill buttons, a gentle wave at the foot.</p>
+    <div class="swatches"><i style="background:#f3ecdf"></i><i style="background:#9fd3c7"></i><i style="background:#2c3e42"></i><i style="background:#b9ab92"></i></div>
+    <div class="demo-title">Roman Numerals</div>
+    <div class="tabs"><span class="on">Letters</span><span>Rules</span><span>Fix It</span><span>Add &amp; Subtract</span></div>
+    <div class="tiles" data-cells></div>
+    <p class="caption">Tap a letter to see what it is worth.</p>
+    <div class="choices"><span>Learn the letters</span><span>Fix a broken number</span><span>Add and take away</span></div>
+    <div class="wave"></div>
+  </section>
+
+  <section class="panel b" aria-label="Theme B, Roman Road">
+    <span class="label">B</span>
+    <div class="mosaic"></div>
+    <h2 class="name">Roman Road</h2>
+    <p class="mood">Terracotta and cream, like mosaic floors. Square stones, sharp tabs, a banded top.</p>
+    <div class="swatches"><i style="background:#f7eedd"></i><i style="background:#a6401f"></i><i style="background:#2d2a26"></i><i style="background:#e9d9b8"></i></div>
+    <div class="demo-title">Roman Numerals</div>
+    <div class="tabs"><span class="on">Letters</span><span>Rules</span><span>Fix It</span><span>Add &amp; Subtract</span></div>
+    <div class="tiles" data-cells></div>
+    <p class="caption">Tap a letter to see what it is worth.</p>
+    <div class="choices"><span>Learn the letters</span><span>Fix a broken number</span><span>Add and take away</span></div>
+  </section>
+
+  <section class="panel c" aria-label="Theme C, Counting Board">
+    <span class="label">C</span>
+    <h2 class="name">Counting Board</h2>
+    <p class="mood">A wooden counting board with round coins. Ties to how Romans counted with pebbles and counters.</p>
+    <div class="swatches"><i style="background:#e6c896"></i><i style="background:#8a5a2b"></i><i style="background:#f4d27a"></i><i style="background:#4a2e14"></i></div>
+    <div class="demo-title">Roman Numerals</div>
+    <div class="tabs"><span class="on">Letters</span><span>Rules</span><span>Fix It</span><span>Add &amp; Subtract</span></div>
+    <div class="board">
+      <div class="tiles" data-cells></div>
+    </div>
+    <p class="caption">Tap a letter to see what it is worth.</p>
+    <div class="choices"><span>Learn the letters</span><span>Fix a broken number</span><span>Add and take away</span></div>
+  </section>
+
+  <section class="panel d" aria-label="Theme D, Comic Strip">
+    <span class="label">D</span>
+    <h2 class="name">Comic Strip</h2>
+    <p class="mood">Bold outlines, dots, hard shadows and primary colours. Loud, quick to read.</p>
+    <div class="swatches"><i style="background:#fffdf6"></i><i style="background:#3a86ff"></i><i style="background:#ff3b30"></i><i style="background:#ffd400"></i></div>
+    <div class="demo-title">Roman Numerals!</div>
+    <div class="tabs"><span class="on">Letters</span><span>Rules</span><span>Fix It</span><span>Add &amp; Subtract</span></div>
+    <div class="tiles" data-cells></div>
+    <p class="caption"><span class="bubble">Tap a letter to see what it is worth!</span></p>
+    <div class="choices"><span>Learn the letters</span><span>Fix a broken number</span><span>Add and take away</span></div>
+  </section>
+
+  <section class="panel e" aria-label="Theme E, Space Station">
+    <span class="label">E</span>
+    <h2 class="name">Space Station</h2>
+    <p class="mood">A pale night sky with stars. Planet tiles with rings, capsule tabs, a calm space feel.</p>
+    <div class="swatches"><i style="background:#e6f0ff"></i><i style="background:#6b65d6"></i><i style="background:#9b8cf0"></i><i style="background:#2b2a6e"></i></div>
+    <div class="demo-title">Roman Numerals</div>
+    <div class="tabs"><span class="on">Letters</span><span>Rules</span><span>Fix It</span><span>Add &amp; Subtract</span></div>
+    <div class="tiles" data-cells></div>
+    <p class="caption">Tap a letter to see what it is worth.</p>
+    <div class="choices"><span>Learn the letters</span><span>Fix a broken number</span><span>Add and take away</span></div>
+  </section>
+
+  <section class="panel f" aria-label="Theme F, Stamp Album">
+    <span class="label">F</span>
+    <h2 class="name">Stamp Album</h2>
+    <p class="mood">Cream paper and postage stamps. Each letter is a stamp with its value printed under it.</p>
+    <div class="swatches"><i style="background:#fbf7ec"></i><i style="background:#f7e7b8"></i><i style="background:#1d3a5c"></i><i style="background:#c8452e"></i></div>
+    <div class="demo-title">Roman Numerals</div>
+    <div class="tabs"><span class="on">Letters</span><span>Rules</span><span>Fix It</span><span>Add &amp; Subtract</span></div>
+    <div class="tiles" data-cells></div>
+    <p class="caption">Tap a letter to see what it is worth.</p>
+    <div class="choices"><span>Learn the letters</span><span>Fix a broken number</span><span>Add and take away</span></div>
+  </section>
+
+</div>
+<script>
+(function () {
+  var L = ['I', 'V', 'X', 'L', 'C', 'D', 'M'], V = ['1', '5', '10', '50', '100', '500', '1000'];
+  document.querySelectorAll('[data-cells]').forEach(function (box) {
+    L.forEach(function (letter, i) {
+      var cell = document.createElement('span'); cell.className = 'cell';
+      var t = document.createElement('span'); t.className = 'tile'; t.textContent = letter;
+      var v = document.createElement('small'); v.textContent = V[i];
+      cell.appendChild(t); cell.appendChild(v); box.appendChild(cell);
+    });
+  });
+})();
+</script>
+</body>
+</html>

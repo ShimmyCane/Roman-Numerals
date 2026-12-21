@@ -1,0 +1,63 @@
+/* Kit: settings drawer styles (kit.js). Each site sets these variables on :root in its own CSS.
+   --kit-bg: the drawer background. Keep it slightly see-through so the page shows behind it.
+   --kit-ink, --kit-accent, --kit-line, --kit-font: text, highlight, borders and font. */
+:root {
+  --kit-bg: rgba(255, 255, 255, 0.94);
+  --kit-ink: #222;
+  --kit-accent: #3a7bd5;
+  --kit-line: rgba(0, 0, 0, 0.15);
+  --kit-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.kit-gear {
+  position: fixed; right: 16px; bottom: 16px; z-index: 900;
+  width: 56px; height: 56px; border-radius: 50%; border: 0;
+  background: var(--kit-bg); color: var(--kit-ink); font-size: 26px; line-height: 56px;
+  box-shadow: 0 3px 0 var(--kit-line), 0 6px 14px rgba(0, 0, 0, 0.12); cursor: pointer;
+}
+.kit-gear:focus-visible, .kit-btn:focus-visible, .kit-mini:focus-visible, .kit-close:focus-visible, .kit-text:focus-visible, .kit-select:focus-visible {
+  outline: 3px solid var(--kit-accent); outline-offset: 2px;
+}
+.kit-gear.kit-docked { position: static; width: 56px; height: 56px; box-shadow: 0 4px 0 var(--kit-line); }
+.kit-scrim { position: fixed; inset: 0; z-index: 890; background: rgba(0, 0, 0, 0.18); }
+.kit-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 910;
+  width: min(440px, 100vw); overflow-y: auto; -webkit-overflow-scrolling: touch;
+  background: var(--kit-bg); color: var(--kit-ink); font-family: var(--kit-font);
+  box-shadow: -6px 0 24px rgba(0, 0, 0, 0.18); padding: 0 0 40px; box-sizing: border-box;
+  font-size: 17px; line-height: 1.45;
+}
+.kit-drawer[hidden], .kit-scrim[hidden] { display: none; }
+.kit-head {
+  position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px; background: var(--kit-bg); border-bottom: 1px solid var(--kit-line); z-index: 1;
+}
+.kit-head h2 { margin: 0; font-size: 22px; }
+.kit-close, .kit-btn, .kit-mini, .kit-select {
+  min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--kit-line);
+  background: #fff; color: var(--kit-ink); font: inherit; cursor: pointer;
+}
+.kit-btn { background: var(--kit-accent); color: #fff; border-color: transparent; font-weight: 600; }
+.kit-mini { min-height: 36px; font-size: 14px; padding: 0 10px; }
+.kit-danger { color: #a33; }
+.kit-section { padding: 14px 18px; border-bottom: 1px solid var(--kit-line); }
+.kit-section h3 { margin: 0 0 8px; font-size: 18px; }
+.kit-section p { margin: 0 0 8px; }
+.kit-hint, .kit-where { font-size: 14px; opacity: 0.8; }
+.kit-text {
+  width: 100%; box-sizing: border-box; min-height: 88px; padding: 10px; border-radius: 10px;
+  border: 1px solid var(--kit-line); font: inherit; background: #fff; color: var(--kit-ink);
+}
+.kit-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.kit-notes, .kit-page-sections ul { list-style: none; margin: 0; padding: 0; }
+.kit-note { border-top: 1px dashed var(--kit-line); padding: 10px 0; }
+.kit-note-head { font-size: 13px; opacity: 0.75; }
+.kit-note-text { white-space: pre-wrap; margin: 4px 0 6px; }
+.kit-note-tools { display: flex; gap: 6px; }
+.kit-done .kit-note-text { text-decoration: line-through; opacity: 0.6; }
+.kit-empty { opacity: 0.7; font-style: italic; }
+.kit-log-entry { margin-bottom: 12px; }
+.kit-log-entry h4 { margin: 0 0 4px; font-size: 16px; }
+.kit-log-entry ul { margin: 0; padding-left: 20px; font-size: 15px; }
+@media (prefers-reduced-motion: no-preference) {
+  .kit-drawer { transition: transform 0.2s ease; }
+}

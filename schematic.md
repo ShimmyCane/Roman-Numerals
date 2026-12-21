@@ -110,3 +110,40 @@ See `convo/convo v0.1.md`. Key ones: ORC Rules 1–5 wording, the number range, 
 - 2026-10-26: Jimmy's second round (convo v0.6). Four looks in settings. Serif font (Merriweather). Build & Break, Add & Subtract and Fix It show steps as a stacked ledger, one change per step. Fix It has random good and bad numerals, with no quiz. Rules have more examples and check and X marks. Long Ago adds counting-board demos, trivia and a Hindu-Arabic section. 26 logic tests pass.
 - 2026-10-26: Jimmy's first look (convo v0.5). Dark mode removed for legibility on iPads. Quiz split into its own tab, mistakes cleared by a settings button. Build & Break and Add & Subtract gained Random and type-your-own. Fix It became a quiz. Long Ago rewritten with sources. 21 logic tests pass.
 - 2026-10-26: Convo v0.2–v0.3 answers applied (convo v0.4). Pair rule (Rule 4) no longer named in messages. Range capped at MD (1500). Quick check gives two answers per question, shows the right answer at once, and repeats misses as similar questions. Quick mode dropped. Trades break only the piece needed.
+
+## 10. How the site is visited, and how a child explores (2026-12-21)
+
+Research: `research/01-visit-and-exploration.md`. Themes A to F: `themes/board.html`. Status: proposed, awaiting Jimmy's choice (`convo/convo v0.18.md`).
+
+### Visit flow (recommended option 1)
+
+```
+Arrive (class page, or the home-screen icon)
+  └─ Start: one question, three large answers
+       ├─ "What are the letters?"        → Letters → Pairs → Try one (Quiz)
+       ├─ "Can you fix a broken number?" → Fix It → Rules card
+       ├─ "Can you add and take away?"   → Add & Subtract → Regroup when needed
+       └─ quieter row: Quiz · Long Ago · Rules
+  Grown-ups (footer): Purpose · Rights and Sharing · ⚙️ Settings
+  Leave: the page keeps nothing between visits (no student data is stored).
+```
+
+### Exploring a topic: the ladder
+
+1. **Look**: a picture or the letters. No question yet.
+2. **Try**: one step, which the child does.
+3. **Check**: an answer straight away, with the reason in words.
+4. **Explore**: "What if?" changes one letter and shows the result.
+5. **Remember**: a one-line rule card to reread.
+
+- Hints come in three levels, only when asked: a nudge, then a step, then the answer.
+- The answer is never shown before a try unless the child presses "Show me".
+- No timers, lives or red totals. Chili (harder) is always a choice, never a requirement.
+- The "trail" of what a child has tried lives only in page memory and clears on refresh. That keeps to the no-storage rule.
+
+### Settings
+
+One drawer on every page (`kit.js`): About this version · the page's settings · Notes for improvement (on this device, sent nowhere, labelled for grown-ups) · Version log.
+
+### Status log entry (2026-12-21)
+- Restructure started. Live site archived as `Archive/V1/`. Shared settings drawer on both pages. Schematic section 10, research folder, six theme options (A to F), convo v0.18. Nothing about the tabs or the rules has changed yet; those wait for Jimmy's choices.

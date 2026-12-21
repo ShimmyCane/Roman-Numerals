@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Roman Numerals</title>
+  <link rel="stylesheet" href="base.css">
+  <link id="look-css" rel="stylesheet" href="looks/sunny.css">
+</head>
+<body>
+  <!-- Rough edges for tiles and boards -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="4"/>
+    </filter>
+  </svg>
+
+  <header class="top">
+    <h1>Roman Numerals</h1>
+    <p class="sub">Lesson 2 - Adding and Subtracting (10/25)</p>
+  </header>
+
+  <nav class="tabs drawer" id="tabs" role="tablist" aria-label="Tabs" hidden>
+    <button class="tab-btn active" role="tab" data-tab="letters">Letters</button>
+    <button class="tab-btn" role="tab" data-tab="rules">Rules</button>
+    <button class="tab-btn" role="tab" data-tab="regroup">Regroup</button>
+    <button class="tab-btn" role="tab" data-tab="fix">Fix It</button>
+    <button class="tab-btn" role="tab" data-tab="addsub">Add &amp; Subtract</button>
+    <button class="tab-btn" role="tab" data-tab="quiz">Quiz</button>
+    <button class="tab-btn" role="tab" data-tab="history">Long Ago</button>
+    <button class="tab-btn" role="tab" data-tab="purpose">Purpose</button>
+    <button class="tab-btn" role="tab" data-tab="rights">Rights and Sharing</button>
+  </nav>
+
+  <main>
+    <!-- LETTERS: the letters, then the pairs straight away -->
+    <section class="tab active" id="tab-letters">
+      <div class="layout single">
+        <div class="play">
+          <h2>The seven letters</h2>
+          <div class="letter-row" id="letter-row"></div>
+          <p class="big-value" id="letter-hint" aria-live="polite">Tap a letter to see what it is worth.</p>
+          <div class="pair-box">
+            <h3 id="pair-title">Pairs that are real</h3>
+            <div class="pair-list" id="pair-list"></div>
+            <button class="big-btn ghost" id="pair-more" type="button">Show pairs that are not allowed</button>
+          </div>
+          <div class="pair-box writing-box">
+            <h3>Writing the letters: Roman numbers and variables</h3>
+            <p>In math, a letter can stand for a number we do not know yet. That is called a variable, like x. Roman numbers and variables can look alike, so we write them differently:</p>
+            <ul>
+              <li><strong>Roman numbers</strong> are capital letters that stand straight up. Example: X is 10.</li>
+              <li><strong>Variables</strong> are small letters that lean to the right. Example: x is a number we do not know yet.</li>
+            </ul>
+            <p class="note">The little feet on the ends of the letters are called serifs. They help you tell the letters apart, so write neatly and keep capital letters straight.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RULES: five rules on the left, examples on the right -->
+    <section class="tab" id="tab-rules">
+      <p class="note-box">These rules come from the ORMC unit notes. Rule IV is coming later.</p>
+      <div class="split">
+        <nav class="rule-list" id="rule-list" aria-label="Rules"></nav>
+        <section class="play rule-panel" aria-live="polite">
+          <h2 id="rule-title">Rule I</h2>
+          <p id="rule-text"></p>
+          <div id="rule-examples"></div>
+        </section>
+      </div>
+      <p class="rules-foot">I one · V five · X ten · L fifty · C one hundred · D five hundred · M one thousand</p>
+    </section>
+
+    <!-- REGROUP: trading many small letters for one bigger one -->
+    <section class="tab" id="tab-regroup">
+      <div class="layout single">
+        <div class="play">
+          <h2>Trade many small letters for one bigger letter</h2>
+          <p>Tap a card to watch the letters come together.</p>
+          <div class="ladder" id="ladder"></div>
+
+          <div class="pattern-box">
+            <h3>Too many in a row? Use the short way</h3>
+            <div class="short-forms" id="short-forms"></div>
+          </div>
+
+          <h2>Try it: add by putting letters together</h2>
+          <p class="note">Put all the letters together. Break up any short ways. Put them in order. Make groups. Then write the short ways again.</p>
+          <div class="workbench">
+            <button class="big-btn" type="button" data-random="regroup" id="regroup-random" hidden>🎲 Random sum</button>
+            <form class="entry" data-entry="regroup">
+              <input id="regroup-input" type="text" autocomplete="off" placeholder="Or type your own, like XXVII + XVIII" maxlength="40" aria-label="Type a sum to regroup">
+              <button class="big-btn" type="submit">Add it</button>
+              <button class="big-btn ghost" type="button" data-undo="regroup">Undo</button>
+            </form>
+          </div>
+          <div class="ledger" id="regroup-ledger" aria-live="polite"></div>
+          <div class="controls">
+            <button class="big-btn ghost" data-step="regroup" data-dir="-1">Back</button>
+            <button class="big-btn ghost" data-play="regroup">Play steps</button>
+            <button class="big-btn" data-step="regroup" data-dir="1">Next step</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIX IT: start with a bad numeral; rules broken sit above the steps -->
+    <section class="tab" id="tab-fix">
+      <div class="layout single">
+        <div class="play">
+          <div class="workbench">
+            <div class="random-pair">
+              <button class="big-btn" type="button" data-random="fixbad">🎲 Random wrong numeral</button>
+              <button class="big-btn chili" type="button" data-random="fixbad" data-level="harder" aria-label="Harder wrong numeral, with two or more pairs broken" title="Harder: two or more pairs broken">🌶️</button>
+            </div>
+            <form class="entry" data-entry="fix">
+              <input id="fix-input" type="text" autocomplete="off" placeholder="Or type your own, like IIII" maxlength="20" aria-label="Type your own numeral to fix">
+              <button class="big-btn" type="submit">Fix it</button>
+              <button class="big-btn ghost" type="button" data-undo="fix">Undo</button>
+            </form>
+          </div>
+          <div class="verdict" id="fix-verdict" aria-live="polite"></div>
+          <div class="rules-broken">
+            <h3>Rules broken</h3>
+            <ol class="broken" id="fix-rules"></ol>
+          </div>
+          <div class="ledger" id="fix-ledger" aria-live="polite"></div>
+          <div class="controls">
+            <button class="big-btn ghost" data-step="fix" data-dir="-1">Back</button>
+            <button class="big-btn ghost" data-play="fix">Play steps</button>
+            <button class="big-btn" data-step="fix" data-dir="1">Next step</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADD & SUBTRACT: one change per row; places lined up like a counting board -->
+    <section class="tab" id="tab-addsub">
+      <!-- One column: the working gets the full width, and How to read this sits below it. -->
+      <div class="layout single">
+        <div class="play">
+          <div class="workbench">
+            <div class="random-pair">
+              <button class="big-btn" type="button" data-random="addsub">🎲 Random equation</button>
+              <button class="big-btn chili" type="button" data-random="addsub" data-level="harder" aria-label="Harder random equation, with three numerals" title="Harder: three numerals">🌶️</button>
+            </div>
+            <form class="entry" data-entry="addsub">
+              <input id="addsub-input" type="text" autocomplete="off" placeholder="Or type your own, like XLI + XIX" maxlength="40" aria-label="Type your own sum">
+              <button class="big-btn" type="submit">Work it out</button>
+              <button class="big-btn ghost" type="button" data-undo="addsub">Undo</button>
+            </form>
+          </div>
+          <p class="think" id="addsub-think" hidden>Think first: what would you do next? Then press Next step.</p>
+          <p class="part-name">Every subtraction works in three parts:</p>
+          <ul class="phase-key" id="phase-key" aria-label="What the colours mean in the working">
+            <li><span class="sw sw-break"></span>Part i: Preparing the left side (or putting numbers together)</li>
+            <li><span class="sw sw-take"></span>Part ii: Subtracting</li>
+            <li><span class="sw sw-make"></span>Part iii: Correct form</li>
+          </ul>
+          <div class="ledger" id="addsub-ledger" aria-live="polite"></div>
+          <div class="controls">
+            <button class="big-btn ghost" data-step="addsub" data-dir="-1">Back</button>
+            <button class="big-btn ghost" data-play="addsub">Play steps</button>
+            <button class="big-btn ghost" data-all="addsub">Show all</button>
+            <button class="big-btn" data-step="addsub" data-dir="1">Next step</button>
+          </div>
+
+          <section class="practice" aria-labelledby="practice-title">
+            <h3 id="practice-title">Now practice explaining this problem and its answer</h3>
+            <p class="note">Press Record, then explain each step out loud. Press Stop when you are done, and play it back to hear yourself. Recordings stay on this device, and they are gone when you close the page.</p>
+            <p class="practice-problem" id="practice-problem" aria-live="polite">Make a problem first, then explain it.</p>
+            <div class="controls">
+              <button class="big-btn" type="button" id="rec-start">● Record</button>
+              <button class="big-btn ghost" type="button" id="rec-stop" disabled>■ Stop</button>
+            </div>
+            <p class="note" id="rec-status" aria-live="polite"></p>
+            <ol class="takes" id="takes"></ol>
+          </section>
+        </div>
+        <aside class="ref">
+          <h3>How to read this</h3>
+          <p><strong>Regrouping</strong> (the usual way), all on one line: to take away, cross out what both numbers have, and trade a bigger letter down when one is missing. To add, put all the letters together. Then write what is left after the = sign and regroup it there (five I's make a V).</p>
+          <p><strong>Counting board</strong> (in settings): line up the tens and ones, and work one column at a time.</p>
+          <p class="note">These are two ways to practice. Change between them in settings.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- QUIZ: letters and true / false / ambiguous -->
+    <section class="tab" id="tab-quiz">
+      <div class="layout">
+        <div class="play">
+          <div class="quiz-head">
+            <span id="quiz-round">Round I</span>
+            <span id="quiz-left"></span>
+          </div>
+          <div class="prompt" id="quiz-prompt"></div>
+          <div class="options" id="quiz-options"></div>
+          <p class="feedback" id="quiz-feedback" aria-live="polite"></p>
+          <button class="big-btn" id="quiz-next" hidden>Next round</button>
+        </div>
+        <aside class="ref">
+          <h3>How it works</h3>
+          <p>Tap the answer. Five in a round. A miss comes back in a later round as a similar question.</p>
+          <p class="note">Misses are kept only until you refresh the page, or until you press <strong>Forget my mistakes</strong> in settings.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- LONG AGO -->
+    <section class="tab" id="tab-history">
+      <div class="history-grid">
+        <article class="rule-card wide index-box" aria-labelledby="trivia-index">
+          <h3 id="trivia-index">In this tab, at a glance</h3>
+          <ul class="trivia-index">
+            <li><a href="#trivia-app">Is this app how the Romans did it?</a>: how this app differs from counting stones on a board.</li>
+            <li><a href="#trivia-math">How the Romans did math</a>: counting, adding and subtracting with stones.</li>
+            <li><a href="#trivia-multiply">Multiplying with letters</a>: why it was hard, and what people probably did.</li>
+            <li><a href="#trivia-compare">From the Roman way to our way</a>: the counting board compared with place value, and where our methods came from.</li>
+            <li><a href="#trivia-other">Other ways to write numbers</a>: the Maya and China.</li>
+            <li><a href="#trivia-past">Past 1000</a>, <a href="#trivia-zero">No zero</a>, <a href="#trivia-negative">No negative numbers</a>, <a href="#trivia-iv">IV or IIII?</a>: facts about the numerals themselves.</li>
+            <li><a href="#trivia-time">Roman numbers through time</a>, <a href="#trivia-today">Where we still see them</a>, and <a href="#trivia-compare-table">Roman and our numbers</a>: a timeline, and where you can spot them now.</li>
+            <li><a href="#trivia-multiply-tidbit">Did the Romans multiply?</a>: a short tidbit, with more to come.</li>
+            <li><a href="#trivia-read">Read more</a>: sources for grown-ups.</li>
+          </ul>
+        </article>
+
+        <article class="rule-card big-answer wide" id="trivia-app">
+          <h3>Is this app how the Romans did it?</h3>
+          <p>Not exactly. This app breaks numbers into letters, so you can see what each letter is worth. The Romans mostly counted with small stones on a board, and wrote only the answer with letters.</p>
+        </article>
+
+        <article class="rule-card wide" id="trivia-math">
+          <h3>How the Romans did math</h3>
+          <div class="subtabs" role="tablist" aria-label="Count, add or subtract">
+            <button class="subtab active" data-sub="count" aria-pressed="true">Count</button>
+            <button class="subtab" data-sub="add" aria-pressed="false">Add</button>
+            <button class="subtab" data-sub="subtract" aria-pressed="false">Subtract</button>
+          </div>
+          <section class="subpanel active" data-panel="count">
+            <p>They counted with small stones called <em>calculi</em>, Latin for "little stones". Each column is a place: tens, then ones.</p>
+            <div class="figure" data-figure="4,7"></div>
+            <p class="caption-small">47: 4 stones in the tens column, 7 in the ones.</p>
+          </section>
+          <section class="subpanel" data-panel="add">
+            <p>Put the first number on the board. Then add the second number's stones to the same columns.</p>
+            <h4>23 + 14</h4>
+            <div class="demo" data-demo="add-simple"></div>
+            <h4>27 + 18: a trade</h4>
+            <p class="caption-small">7 + 8 is 15 ones. Ten ones trade for one ten.</p>
+            <div class="demo" data-demo="add-carry"></div>
+          </section>
+          <section class="subpanel" data-panel="subtract">
+            <p>Take the stones away. If a column is short, trade one stone from the column before for ten in this one. Romans had no negative numbers, so you trade first.</p>
+            <h4>40 − 18</h4>
+            <div class="demo" data-demo="subtract"></div>
+          </section>
+        </article>
+
+        <article class="rule-card" id="trivia-past">
+          <h3>Past 1000</h3>
+          <p>The Romans put a line over a letter to make it a thousand times bigger. An overlined I is 1,000, which is the same as M. That is why this app stops at M.</p>
+        </article>
+
+        <article class="rule-card" id="trivia-zero">
+          <h3>No zero</h3>
+          <p>The Romans had no symbol for zero. In tables, they wrote the Latin word <em>nulla</em>, which means "none".</p>
+        </article>
+
+        <article class="rule-card" id="trivia-negative">
+          <h3>No negative numbers</h3>
+          <p>A sum below zero had no Roman answer. Roman accounts kept money <em>received</em> (<em>acceptum</em>) and money <em>spent</em> (<em>expensum</em>) in two lists.</p>
+        </article>
+
+        <article class="rule-card" id="trivia-iv">
+          <h3>IV or IIII?</h3>
+          <p>Both were used. The gates of the Colosseum use IIII for 4, but XL for 40. Clocks still use IIII. IV became the common form much later.</p>
+        </article>
+
+        <article class="rule-card wide" id="trivia-time">
+          <h3>Roman numbers through time</h3>
+          <ol class="timeline-visual">
+            <li><span class="when">About 2,000 years ago</span><span class="what">Romans carve numbers in letters on buildings and monuments.</span></li>
+            <li><span class="when">About 1,500 years ago</span><span class="what">In India, people learn to write numbers with place value and zero.</span></li>
+            <li><span class="when">About 1,400 years ago</span><span class="what">Brahmagupta writes rules for doing math with zero (628 CE).</span></li>
+            <li><span class="when">About 800 years ago</span><span class="what">Fibonacci brings these numbers to Europe (1202).</span></li>
+            <li><span class="when">Today</span><span class="what">Roman numbers are still used for Super Bowls, clocks and book chapters.</span></li>
+          </ol>
+        </article>
+
+        <article class="rule-card" id="trivia-today">
+          <h3>Where we still see them</h3>
+          <ul class="facts">
+            <li><strong>Super Bowls.</strong> The NFL numbers them in Roman numerals. Super Bowl LIX was in February 2025.</li>
+            <li><strong>Clocks.</strong> Many clock faces show IIII for 4.</li>
+            <li><strong>Kings and queens.</strong> King Charles III.</li>
+          </ul>
+        </article>
+
+        <article class="rule-card" id="trivia-compare-table">
+          <h3>Roman and our numbers</h3>
+          <table class="compare">
+            <tr><th></th><th>Roman</th><th>Our numbers</th></tr>
+            <tr><td>Symbols</td><td>I V X L C D M</td><td>0 1 2 3 4 5 6 7 8 9</td></tr>
+            <tr><td>Zero</td><td>None</td><td>0</td></tr>
+            <tr><td>Place</td><td>letters only</td><td>47 means 4 tens and 7 ones</td></tr>
+          </table>
+          <p class="note">Our numbers came from India, with zero and place value. That is why they are easier to add and subtract on paper.</p>
+        </article>
+
+        <article class="rule-card wide" id="trivia-multiply">
+          <h3>Multiplying with letters</h3>
+          <p>Adding and taking away are easy with letters, but multiplying is much harder. Nobody has found a Roman paper method for it. Most historians think Romans multiplied on the counting board, using pebbles and beads, and perhaps by doubling and halving.</p>
+          <p>Our place-value numbers changed that. Each column holds one digit, so you can write the whole method on paper, column by column.</p>
+          <p class="note">Historians still argue about exactly how Romans multiplied. The board is the best evidence; doubling is a likely guess.</p>
+        </article>
+
+        <article class="rule-card wide" id="trivia-compare">
+          <h3>From the Roman way to our way</h3>
+          <table class="compare">
+            <tr><th></th><th>Counting board (stones)</th><th>Place value (ours)</th></tr>
+            <tr><td>Where it was done</td><td>On a board, with pebbles</td><td>On paper, with digits</td></tr>
+            <tr><td>Empty place</td><td>A blank line on the board</td><td>Zero</td></tr>
+            <tr><td>Multiplying</td><td>Pebble by pebble, or by doubling</td><td>A grid of small products (the lattice method)</td></tr>
+          </table>
+          <p>The Indian system with zero reached Europe through Arabic mathematicians. Fibonacci's book of 1202 helped spread it. The grid for multiplying (the lattice method) came the same way, from India through Arab and Persian mathematicians. Fibonacci's book did not start it.</p>
+        </article>
+
+        <article class="rule-card" id="trivia-other">
+          <h3>Other ways to write numbers</h3>
+          <ul class="facts">
+            <li><strong>The Maya (Central America).</strong> They counted in twenties, with a dot for one, a bar for five, and a shell for zero. Some say their zero was invented before the Indian one, but the dates are uncertain.</li>
+            <li><strong>China.</strong> Counting rods were laid out on a board, and a place on the board gave the value. A blank space meant zero. They were used from long before Christ into the 1600s.</li>
+          </ul>
+        </article>
+
+        <article class="rule-card" id="trivia-multiply-tidbit">
+          <h3>Did the Romans multiply?</h3>
+          <p>Most historians think yes. They multiplied on the counting board with pebbles, and maybe by doubling and halving. We do not know of a Roman way to multiply on paper with letters.</p>
+          <p class="note">A tidbit for later: more examples will go here.</p>
+        </article>
+
+        <article class="rule-card wide" id="trivia-read">
+          <h3>Read more (for grown-ups)</h3>
+          <ul class="sources">
+            <li><a href="https://en.wikipedia.org/wiki/Salamis_Tablet" target="_blank" rel="noopener">Salamis Tablet (Wikipedia)</a>: a Greek counting board of about 300 BCE, with its photograph</li>
+            <li><a href="https://en.wikipedia.org/wiki/Roman_abacus" target="_blank" rel="noopener">Roman abacus (Wikipedia)</a>: the surviving hand abacus, and the counting board</li>
+            <li><a href="https://en.wikipedia.org/wiki/Roman_numerals" target="_blank" rel="noopener">Roman numerals (Wikipedia)</a>: IV and IX, IIII on clock faces, and the Colosseum gates</li>
+            <li><a href="https://arxiv.org/pdf/1206.4349" target="_blank" rel="noopener">Ancient Computers (arXiv)</a>: the seven columns of the hand abacus</li>
+            <li><a href="https://cacm.acm.org/blogcacm/how-did-the-romans-calculate" target="_blank" rel="noopener">How did the Romans calculate? (ACM)</a></li>
+            <li><a href="https://historyofinformation.com/detail.php?id=14" target="_blank" rel="noopener">Computus (History of Information)</a>: how <em>nulla</em> stood for zero</li>
+            <li><a href="https://www.mentalfloss.com/article/24578/why-do-some-clocks-use-roman-numeral-iiii" target="_blank" rel="noopener">Why do some clocks use IIII? (Mental Floss)</a></li>
+            <li><a href="https://doaj.org/article/a5e95ef46d4f4d79a282905f75a0bf1e" target="_blank" rel="noopener">Roman accounting terms (2023 article)</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/History_of_the_Hindu%E2%80%93Arabic_numeral_system" target="_blank" rel="noopener">History of the Hindu–Arabic numeral system (Wikipedia)</a></li>
+            <li><a href="https://thenakedscientists.com/articles/questions/how-did-romans-multiply-their-numerals" target="_blank" rel="noopener">How did the Romans multiply their numerals? (Naked Scientists)</a>: doubling, and the counting board</li>
+            <li><a href="https://en.wikipedia.org/wiki/Lattice_multiplication" target="_blank" rel="noopener">Lattice multiplication (Wikipedia)</a>: the grid method, and where it came from</li>
+            <li><a href="https://en.wikipedia.org/wiki/Counting_rods" target="_blank" rel="noopener">Counting rods (Wikipedia)</a>: Chinese place value on a board</li>
+            <li><a href="https://mayan.org/civilization/mayan-mathematics/" target="_blank" rel="noopener">Mayan mathematics (mayan.org)</a>: dot, bar and shell</li>
+          </ul>
+          <p class="note">Some dates and claims above come from popular web pages. Check them against a history book before quoting them in class. The Roman multiplication methods and the origin of the Maya zero are still uncertain.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PURPOSE: why this site, what the children are learning, a note for parents, and every tab in detail -->
+    <section class="tab" id="tab-purpose">
+      <div class="history-grid">
+        <article class="rule-card wide">
+          <h2>About</h2>
+          <p>This website helps the children learn lesson six for the week of October twenty-sixth. It covers:</p>
+          <ol class="purpose-list">
+            <li>fixing Roman numerals, using the rules by ORMC (Tab IV, with the rules in Tab II)</li>
+            <li>simple addition and subtraction with Roman numerals, without converting to Arabic numbers (Tab V)</li>
+          </ol>
+          <p>It also gives my child a way to do the homework on her own, with a quiz to warm up first (Tab VI).</p>
+        </article>
+
+        <article class="rule-card wide">
+          <h2>Why learn this?</h2>
+          <p>Roman numerals are letters people used for counting long ago. You already know some, like I, V and X. In this lesson you will read them, fix them when they are wrong, and add and subtract them, without changing them into our numbers.</p>
+          <p>Talk about these questions in class.</p>
+          <ul class="think-list">
+            <li>What do you enjoy most about this lesson?</li>
+            <li>What do you find trickiest about Roman numerals?</li>
+          </ul>
+        </article>
+
+        <article class="rule-card wide">
+          <h2>Why teach this?</h2>
+          <p>This is a good question. The teacher's guide places it in a survey of the place-value system, noting that "students study Roman numerals, which are essentially decimal, but not place value" (page eight).</p>
+          <h3>This is hard (an honest appraisal)</h3>
+          <p>I still do not fully understand the purpose. Working on it with AI showed me how hard it is to explain what is going on and to write steps that make sense.</p>
+          <p>My best reading is that the point is to add and subtract without going back to Arabic numerals, and to build a stronger foundation through steps that follow a method. That is my reading, not a certainty.</p>
+        </article>
+
+        <article class="rule-card wide">
+          <div class="all-tabs">
+            <h2>Site index</h2>
+            <h3>Letters (Tab I)</h3>
+            <p>The seven letters with their values in words. Pairs that exist are shown straight away; More shows pairs that never exist.</p>
+            <h3>Rules (Tab II)</h3>
+            <p>Each rule with examples: a short summary on the left and the full wording on the right. Rule four is still to come.</p>
+            <h3>Regroup (Tab III)</h3>
+            <p>A ladder of trades, such as five I's making a V. Tap a card to watch the letters come together.</p>
+            <h3>Fix It (Tab IV)</h3>
+            <p>A numeral written wrong on purpose, such as IIII or LXXXXVII. Press Next step to fix one part at a time.</p>
+            <h3>Add &amp; Subtract (Tab V)</h3>
+            <p>Type a sum such as XLI + XIX, or use the dice or chili for a random one. Each step makes one change, and the answer is regrouped after the equals sign.</p>
+            <p class="note">Regrouping is the usual way. The counting board is a setting. Both are teaching models, not a documented Roman method.</p>
+            <h3>Quiz (Tab VI)</h3>
+            <p>Gentle warm-up questions on letters, and true or false statements about Roman numerals. A miss comes back later as a similar question.</p>
+            <h3>Long Ago (Tab VII)</h3>
+            <p>How people counted and wrote numbers long ago, from the Romans to the Maya and China. Numbers are allowed on this tab.</p>
+            <h3>Purpose (Tab VIII)</h3>
+            <p>This page: why the site exists, the questions for the learner, and the note for parents.</p>
+            <h3>Rights and Sharing (Tab IX)</h3>
+            <p>Who made the site and who holds its rights.</p>
+            <h3>Felix (F, bottom right)</h3>
+            <p>F stands for Felix. It is a simpler, more graphical version of this site for a younger child.</p>
+            <h3>Tabs (triple-line menu, bottom right)</h3>
+            <p>Tap the menu to show the tabs, then tap one to open it.</p>
+            <h3>Settings (gear, bottom right)</h3>
+            <p>Look, text size, step speed, calm motion, the Add &amp; Subtract method, and some ideas to try.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- RIGHTS AND SHARING: who made the site, and who holds its rights -->
+    <section class="tab" id="tab-rights">
+      <div class="history-grid">
+        <article class="rule-card wide">
+          <h2>Rights and Sharing</h2>
+          <p>This website was made out of a parent's love for math, and from the frustration of watching my daughter struggle in a fast-paced class. I wanted something gentle she could work through at home, at her own speed.</p>
+          <p>All rights are reserved by Oleg Gleizer and the ORMC organization.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Error panel: only shown when Show errors is on -->
+  <div class="errors" id="errors" hidden>
+    <strong>Errors</strong>
+    <span id="errors-text"></span>
+  </div>
+
+  <div class="corner-row">
+    <a class="corner-btn page-f" id="to-felix" href="felix.html" aria-label="F: go to the Felix page">F</a>
+    <button class="corner-btn menu-btn" id="menu-btn" type="button" aria-label="Show tabs" aria-expanded="false" aria-controls="tabs">
+      <svg viewBox="0 0 30 22" aria-hidden="true"><rect y="0" width="30" height="4" rx="2"/><rect y="9" width="30" height="4" rx="2"/><rect y="18" width="30" height="4" rx="2"/></svg>
+    </button>
+    <button class="gear" id="gear" aria-label="Settings" aria-expanded="false">⚙️</button>
+  </div>
+  <div class="drawer" id="drawer" hidden>
+    <h3>Settings</h3>
+    <h4>Look</h4>
+    <div class="look-row" role="group" aria-label="Look">
+      <button class="big-btn look-btn" data-look="candy" aria-pressed="false">Candy</button>
+      <button class="big-btn look-btn" data-look="folder" aria-pressed="false">Folder</button>
+      <button class="big-btn look-btn" data-look="garden" aria-pressed="false">Garden</button>
+      <button class="big-btn look-btn" data-look="poster" aria-pressed="false">Poster</button>
+      <button class="big-btn look-btn" data-look="sunny" aria-pressed="true">Sunny</button>
+    </div>
+    <h4>Pictures</h4>
+    <a class="big-btn ghost" href="assets.html">Pictures to find (planning page)</a>
+    <h4>Reading and motion</h4>
+    <label class="field">Text size
+      <select id="opt-size">
+        <option value="normal">Normal</option>
+        <option value="large">Large</option>
+        <option value="xlarge">Extra large</option>
+      </select>
+    </label>
+    <label class="field">Step speed
+      <select id="opt-speed">
+        <option value="3000">Slow</option>
+        <option value="1600" selected>Normal</option>
+        <option value="800">Quick</option>
+      </select>
+    </label>
+    <label class="toggle"><input type="checkbox" id="opt-calm"> Calm motion (no bouncing)</label>
+    <h4>Add &amp; Subtract</h4>
+    <label class="field">How to add and take away
+      <select id="opt-method">
+        <option value="regroup" selected>Put letters together (regroup)</option>
+        <option value="board">Counting board (by tens and ones)</option>
+      </select>
+    </label>
+    <label class="toggle"><input type="checkbox" id="opt-showall"> Show all steps at once (off: one step at a time)</label>
+    <h4>Regroup</h4>
+    <label class="toggle"><input type="checkbox" id="opt-regroup-random"> Show the random button</label>
+    <details class="more-options">
+      <summary>Show more options</summary>
+      <h4>Ideas to try</h4>
+      <p class="note">Turn these on to see if they help. Tell me which to keep.</p>
+      <label class="toggle"><input type="checkbox" id="opt-aloud"> Read each step aloud</label>
+      <label class="toggle"><input type="checkbox" id="opt-bigtiles"> Bigger tiles</label>
+      <label class="toggle"><input type="checkbox" id="opt-one"> Show only the current step</label>
+      <h4>Help</h4>
+      <label class="toggle"><input type="checkbox" id="opt-sound"> Sounds</label>
+      <label class="toggle"><input type="checkbox" id="opt-pictures" checked> Pictures on steps</label>
+      <label class="toggle"><input type="checkbox" id="opt-errors"> Show errors</label>
+      <button class="big-btn" id="forget">Forget my mistakes</button>
+      <p class="note" id="forget-note" aria-live="polite"></p>
+    </details>
+    <details class="more-options version-log">
+      <summary>Version log</summary>
+      <ol>
+        <li>The background of the working shows its part: part i (orange) prepares the left side or puts numbers together, part ii (pink) subtracts, and part iii (blue) is the correct form. Fix It is all part iii. Pebbles stay as they were.</li>
+        <li>Regrouping starts on the right: small letters are traded first, then the bigger ones. Pairs and subtraction work from the right too.</li>
+        <li>Felix's page round eight: rods to ninety-nine, binary in bits, all three systems on the stairs.</li>
+        <li>Felix's page round seven: Maya and China controls, halve and double rows, rods from one to ten.</li>
+        <li>Felix's page round six: three staircases on one log scale.</li>
+        <li>Felix's page round five: shake on a log scale, with a sensitivity setting.</li>
+        <li>Felix's page round four: shake pieces that float and bump, a clock you drag, and no double-tap zoom on buttons.</li>
+        <li>Felix's page round three: title, spiral, steps, shake, rods, and five new tabs.</li>
+        <li>Felix's page added, reached by the F button next to the gear.</li>
+        <li>Jimmy's eleventh round: the Purpose tab first, dice and chili for Add &amp; Subtract, and record and play back.</li>
+        <li>Jimmy's tenth round: step one shown first with a prompt to think, and random equations with two or three numerals.</li>
+        <li>Jimmy's ninth round: regrouping on one equation line.</li>
+        <li>Jimmy's eighth round: each row shows the full equation, with the working underneath.</li>
+        <li>Jimmy's seventh round: a counting board for Add &amp; Subtract, and the Regroup tab.</li>
+        <li>Jimmy's sixth round: step captions give the value, and the sum sits in a working window.</li>
+        <li>Jimmy's fifth round: one line for the sum, Rules wording, and the pairs that exist.</li>
+        <li>Jimmy's fourth round: Fix It changes only the smallest part that must change.</li>
+        <li>Jimmy's third round: four looks, and the tabs as they are now.</li>
+        <li>A wording pass for a second grader, across all tabs.</li>
+        <li>The first version, built from the first round of questions.</li>
+      </ol>
+      <p class="note">Taken from the dated rounds in schematic.md.</p>
+    </details>
+    <button class="big-btn ghost" id="drawer-close">Close</button>
+  </div>
+
+  <script src="roman.js"></script>
+  <script src="shared.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
