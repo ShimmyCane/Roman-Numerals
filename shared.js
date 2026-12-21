@@ -1,7 +1,7 @@
 // Shared by every page: the look (stylesheet) and remembering the chosen look between pages.
 // Only the look name is stored, on this device, in localStorage. Nothing about students is stored.
 (function () {
-  const LOOKS = ['sunny', 'candy', 'folder', 'garden', 'poster'];
+  const LOOKS = ['comic', 'sunny', 'candy', 'folder', 'garden', 'poster'];
   const KEY = 'romanLook';
 
   function savedLook() {
@@ -22,7 +22,7 @@
 
   // Swaps the look stylesheet and marks the matching settings button.
   function applyLook(name) {
-    if (!LOOKS.includes(name)) name = 'sunny';
+    if (!LOOKS.includes(name)) name = 'comic';
     const link = document.getElementById('look-css');
     if (link) link.href = `looks/${name}.css`;
     document.querySelectorAll('[data-look]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.look === name)));

@@ -882,7 +882,7 @@
     });
     $('#drawer-close').addEventListener('click', () => { drawer.hidden = true; });
     $$('[data-look]').forEach((b) => b.addEventListener('click', () => RomanShared.applyLook(b.dataset.look)));
-    RomanShared.applyLook(RomanShared.savedLook() || 'sunny');
+    RomanShared.applyLook(RomanShared.savedLook() || 'comic');
   }
 
   init();

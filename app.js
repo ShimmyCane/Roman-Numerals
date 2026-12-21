@@ -1192,7 +1192,7 @@
     $('#opt-one').addEventListener('change', (e) => { document.documentElement.dataset.one = e.target.checked ? 'on' : ''; });
     $('#opt-showall').addEventListener('change', (e) => { if (e.target.checked) steppers.addsub.all(); });
     $('#opt-regroup-random').addEventListener('change', (e) => { $('#regroup-random').hidden = !e.target.checked; });
-    setLook(RomanShared.savedLook() || 'sunny');
+    setLook(RomanShared.savedLook() || 'comic');
   }
 
   init();
