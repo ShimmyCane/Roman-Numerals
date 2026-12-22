@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Nunito:wght@400;700;900&display=swap');
+/* Garden: soft green, round tiles and buttons, a narrow centred column with bigger type. */
+:root, html {
+  --font: "Nunito", system-ui, sans-serif;
+  --font-head: "Nunito", system-ui, sans-serif;
+  --tile-font: "Merriweather", Georgia, serif;
+  --page-width: 920px;
+  --font-size: 22px;
+  --paper: #eef7e8;
+  --paper-image: radial-gradient(circle, #9ccf8a33 3px, transparent 4px);
+  --card: #ffffff;
+  --card-ink: #26421f;
+  --ink: #26421f;
+  --ink-soft: #4d6b45;
+  --edge: 3px;
+  --edge-style: solid;
+  --r-card: 30px;
+  --r-btn: 999px;
+  --r-tile: 50%;
+  --r-tab: 999px;
+  --shadow: 0 8px 18px #26421f22;
+  --shadow-tile: 0 6px 12px #26421f22;
+  --btn-h: 64px;
+  --btn-fs: 1.1rem;
+  --tile-w: 70px;
+  --tile-h: 70px;
+  --tile-fs: 2rem;
+  --tile-ink: #26421f;
+  --t-I: #bfe9b5; --t-V: #ffe08a; --t-X: #a7dbff; --t-L: #ffc2a1;
+  --t-C: #d8c4ff; --t-D: #ffc6dd; --t-M: #fff1a6;
+  --accent: #bfe9b5;
+  --good: #cdeec1;
+  --bad: #ffc9c1;
+  --mark-good: #2f8f46;
+  --mark-bad: #d1493f;
+  --link: #2d7a46;
+  --dots: #26421f1c;
+  --input-bg: #ffffff;
+  --filter: none;
+  --line-gap: 16px;
+  --gutter: 16px;
+}
+.top { text-align: center; }
+.tile { font-weight: 900; }
+.tabs { justify-content: center; }
+.tab-btn { min-height: 58px; }
+.play, .ref, .rule-card { margin-left: 8px; margin-right: 8px; }
+.ledger { max-height: 58vh; }

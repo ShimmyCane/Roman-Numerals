@@ -1,0 +1,59 @@
+/* Comic Strip (the D look, chosen 2026-12-21): flat, high contrast, hard shadows, dot paper.
+   Maths is dull, so this look is bold on purpose. Colours live in the variables below. */
+:root, html {
+  --font: Impact, "Arial Narrow", "Arial Black", sans-serif;
+  --font-head: Impact, "Arial Narrow", "Arial Black", sans-serif;
+  --tile-font: Impact, "Arial Narrow", "Arial Black", sans-serif;
+  --page-width: none;
+  --font-size: 18px;
+  --paper: #fffdf6;
+  --paper-image: radial-gradient(#f2d1c9 1.4px, transparent 1.6px);
+  --card: #ffffff;
+  --card-ink: #111111;
+  --ink: #111111;
+  --ink-soft: #222222;
+  --edge: 3px;
+  --edge-style: solid;
+  --r-card: 0;
+  --r-btn: 0;
+  --r-tile: 0;
+  --r-tab: 0;
+  --shadow: 4px 4px 0 #111111;
+  --shadow-tile: 4px 4px 0 #111111;
+  --btn-h: 56px;
+  --btn-fs: 1.05rem;
+  --tile-w: 66px;
+  --tile-h: 66px;
+  --tile-fs: 2.2rem;
+  --tile-ink: #111111;
+  --t-I: #3a86ff; --t-V: #ff3b30; --t-X: #ffd400; --t-L: #3a86ff; --t-C: #ff3b30; --t-D: #ffd400; --t-M: #3a86ff;
+  --accent: #ffd400;
+  --good: #3a86ff;
+  --bad: #ff3b30;
+  --mark-good: #1b7a3d;
+  --mark-bad: #d00000;
+  --link: #3a86ff;
+  --dots: #11111122;
+  --input-bg: #ffffff;
+  --filter: none;
+  --line-gap: 14px;
+  --gutter: 12px;
+}
+body { background-image: radial-gradient(#f2d1c9 1.4px, transparent 1.6px); background-size: 12px 12px; }
+h1 { text-transform: uppercase; letter-spacing: 0.02em; font-weight: 900; font-size: 2.4em; }
+.tabs { gap: 6px; }
+.tab-btn {
+  min-height: 52px; padding: 0 16px; color: #111111; background: #ffffff;
+  border: 3px solid #111111; border-radius: 0; box-shadow: 3px 3px 0 #111111;
+  text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.95rem;
+}
+.tab-btn.active { background: #ffd400; color: #111111; transform: none; }
+.big-btn {
+  text-transform: uppercase; letter-spacing: 0.04em; font-weight: 800;
+  background: #ff3b30; color: #ffffff; border: 3px solid #111111; border-radius: 0; box-shadow: 4px 4px 0 #111111;
+}
+.big-btn.ghost { background: #ffffff; color: #111111; }
+.big-btn.look-btn[aria-pressed="true"] { background: #ffd400; color: #111111; }
+.layout { gap: 20px; }
+.play, .ref, .rule-card, .card, .drawer { border: 3px solid #111111; box-shadow: 4px 4px 0 #111111; background: #ffffff; }
+.corner-btn, .gear { border: 3px solid #111111; box-shadow: 3px 3px 0 #111111; }

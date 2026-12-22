@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Felix learns about Roman numerals</title>
   <link rel="stylesheet" href="base.css">
-  <link id="look-css" rel="stylesheet" href="looks/sunny.css">
+  <link id="look-css" rel="stylesheet" href="looks/comic.css">
+  <link rel="stylesheet" href="kit.css">
 </head>
 <body>
   <header class="top">
@@ -280,16 +281,18 @@
 
   <!-- Corner buttons: A goes back to the main page, the gear opens settings -->
   <a class="corner-btn page-a" id="to-main" href="index.html" aria-label="A: go back to the main page">A</a>
-  <button class="gear" id="gear" aria-label="Settings" aria-expanded="false">⚙️</button>
+  <!-- The settings button is the shared kit (kit.js). The old button stays hidden: felix.js still listens to it. -->
+  <button class="gear" id="gear" aria-label="Settings" aria-expanded="false" style="display:none">⚙️</button>
   <div class="drawer" id="drawer" hidden>
     <h3>Settings</h3>
     <h4>Look</h4>
     <div class="look-row" role="group" aria-label="Look">
+      <button class="big-btn look-btn" data-look="comic" aria-pressed="true">Comic Strip</button>
       <button class="big-btn look-btn" data-look="candy" aria-pressed="false">Candy</button>
       <button class="big-btn look-btn" data-look="folder" aria-pressed="false">Folder</button>
       <button class="big-btn look-btn" data-look="garden" aria-pressed="false">Garden</button>
       <button class="big-btn look-btn" data-look="poster" aria-pressed="false">Poster</button>
-      <button class="big-btn look-btn" data-look="sunny" aria-pressed="true">Sunny</button>
+      <button class="big-btn look-btn" data-look="sunny" aria-pressed="false">Sunny</button>
     </div>
     <h4>Counting board</h4>
     <label class="toggle"><input type="checkbox" id="opt-more-rods"> More places (hundreds and thousands)</label>
@@ -307,5 +310,25 @@
   <script src="roman.js"></script>
   <script src="shared.js"></script>
   <script src="felix.js"></script>
+  <script src="kit.js"></script>
+  <script>
+  (function () {
+    // Settings: the shared drawer (kit.js). The page's own drawer sections move into it.
+    var old = document.getElementById('drawer');
+    Kit.init({ site: 'Felix learns about Roman numerals', version: '2.0.0', date: '2026-12-21', key: 'romannumerals',
+      log: [{ version: '2.0.0', date: '2026-12-21', changes: [
+        'Settings are now one drawer for every page: About this version, the settings, Notes for improvement and this version log.',
+        'The earlier Felix page is kept in Archive/V1.'] }] });
+    var blocks = [], current = null;
+    Array.prototype.forEach.call(old.children, function (node) {
+      if (node.tagName === 'H3' || node.id === 'drawer-close') return;
+      if (node.tagName === 'H4') { current = { title: node.textContent, nodes: [] }; blocks.push(current); return; }
+      if (current) current.nodes.push(node);
+    });
+    blocks.forEach(function (block) {
+      Kit.addSection(block.title, function (sec) { block.nodes.forEach(function (n) { sec.appendChild(n); }); });
+    });
+  })();
+  </script>
 </body>
 </html>
